@@ -3,6 +3,7 @@ import { createServer } from "http"
 import { Server } from "socket.io"
 import { YSocketIO } from "y-socket.io/dist/server"
 
+const PORT = process.env.PORT || 3000
 
 const app = express()
 app.use(express.static("public"))
@@ -30,6 +31,8 @@ app.get('/health', (req, res) => {
 })
 
 
-httpServer.listen(3000, () => {
-    console.log("Server is running on port 3000")
+
+
+httpServer.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`)
 })
